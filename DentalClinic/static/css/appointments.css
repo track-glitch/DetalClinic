@@ -1,0 +1,102 @@
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.appointments-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.appointments-table th,
+.appointments-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.appointments-table thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: var(--light-text-color);
+}
+
+.appointments-table tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.status-Scheduled {
+    background-color: #e7f5ff;
+    color: #1971c2;
+}
+
+.status-Completed {
+    background-color: #e6fcf5;
+    color: #2b8a3e;
+}
+
+.status-Cancelled {
+    background-color: #fff5f5;
+    color: #c92a2a;
+}
+
+.btn-cancel {
+    background-color: transparent;
+    border: 1px solid #fa5252;
+    color: #fa5252;
+    padding: 6px 12px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-family: var(--font-family);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+    background-color: #fa5252;
+    color: #fff;
+}
+
+.search-container {
+    margin-bottom: 25px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+}
+
+.search-form input[type="text"] {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+    font-size: 1rem;
+}
+
+.search-form button {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 0 25px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.search-form button:hover {
+    background-color: #0056b3; /* Darker blue */
+}

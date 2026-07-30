@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าหลัก - คลินิกทันตกรรม</title>
+    <link rel="stylesheet" href="/static/css/home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="page-container">
+        <header class="main-header">
+            <div class="logo">
+                <a href="/home">คลินิกทันตกรรม</a>
+            </div>
+            <div class="user-menu">
+                <span>สวัสดี, {{.Username}}</span>
+                <a href="/logout" class="logout-button">ออกจากระบบ</a>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            <div class="welcome-card">
+                <h1>ยินดีต้อนรับ</h1>
+                <p>จัดการนัดหมายของคุณ หรือจองคิวใหม่ได้ที่นี่</p>
+                <a href="/book" class="btn btn-primary">จองคิวทำฟัน</a>
+            </div>
+
+            <div class="card">
+                <h2>นัดหมายล่าสุดของคุณ</h2>
+                {{if .Appointment}}
+                    <div class="appointment-details">
+                        <div class="appointment-item">
+                            <strong>วันที่:</strong> {{.Appointment.Date}}
+                        </div>
+                        <div class="appointment-item">
+                            <strong>เวลา:</strong> {{.Appointment.Time}}
+                        </div>
+                        <div class="appointment-item">
+                            <strong>ทันตแพทย์:</strong> {{.Appointment.Dentist}}
+                        </div>
+                        <div class="appointment-item">
+                            <strong>สถานะ:</strong> <span class="status-badge">{{.Appointment.Status}}</span>
+                        </div>
+                    </div>
+                    <a href="/appointments" class="btn btn-secondary">ดูนัดหมายทั้งหมด</a>
+                {{else}}
+                    <div class="no-appointment">
+                        <p>คุณยังไม่มีนัดหมายที่กำลังจะมาถึง</p>
+                    </div>
+                {{end}}
+            </div>
+
+            <div class="quick-actions">
+                 <div class="action-item">
+                    <h3>ดูประวัติ</h3>
+                    <p>ดูประวัติการรักษาและการนัดหมายที่ผ่านมาทั้งหมด</p>
+                    <a href="/history">ดูประวัติ →</a>
+                </div>
+                <div class="action-item">
+                    <h3>โปรไฟล์ของฉัน</h3>
+                    <p>อัปเดตข้อมูลส่วนตัวและข้อมูลการติดต่อของคุณ</p>
+                    <a href="/profile">แก้ไขโปรไฟล์ →</a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 คลินิกทันตกรรม. สงวนลิขสิทธิ์.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

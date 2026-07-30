@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แก้ไขโปรไฟล์ - คลินิกทันตกรรม</title>
+    <link rel="stylesheet" href="/static/css/home.css">
+    <link rel="stylesheet" href="/static/css/profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="page-container">
+        <header class="main-header">
+            <div class="logo">
+                <a href="/home">คลินิกทันตกรรม</a>
+            </div>
+            <div class="user-menu">
+                <span>สวัสดี, {{.Username}}</span>
+                <a href="/logout" class="logout-button">ออกจากระบบ</a>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            <div class="card">
+                <h2>แก้ไขข้อมูลส่วนตัว</h2>
+                <p>คุณสามารถอัปเดตข้อมูลส่วนตัวของคุณได้ที่นี่</p>
+
+                {{if .SuccessMessage}}
+                <div class="alert alert-success">
+                    {{.SuccessMessage}}
+                </div>
+                {{end}}
+                {{if .ErrorMessage}}
+                <div class="alert alert-danger">
+                    {{.ErrorMessage}}
+                </div>
+                {{end}}
+
+                <form action="/profile/submit" method="POST" class="profile-form">
+                    <div class="form-group">
+                        <label for="name">ชื่อ-นามสกุล</label>
+                        <input type="text" id="name" name="name" value="{{.Patient.Name}}" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gender">เพศ</label>
+                            <select id="gender" name="gender" required>
+                                <option value="Male" {{if eq .Patient.Gender "Male"}}selected{{end}}>ชาย</option>
+                                <option value="Female" {{if eq .Patient.Gender "Female"}}selected{{end}}>หญิง</option>
+                                <option value="Other" {{if eq .Patient.Gender "Other"}}selected{{end}}>อื่น ๆ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">วันเกิด</label>
+                            <input type="date" id="dob" name="dob" value="{{.Patient.DobForInput}}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_number">เบอร์โทรศัพท์</label>
+                        <input type="tel" id="contact_number" name="contact_number" value="{{.Patient.ContactNumber}}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">ที่อยู่</label>
+                        <textarea id="address" name="address" rows="3">{{.Patient.Address}}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">บันทึกการเปลี่ยนแปลง</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 คลินิกทันตกรรม. สงวนลิขสิทธิ์.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

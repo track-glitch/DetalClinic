@@ -1,0 +1,81 @@
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.history-item {
+    background-color: #f8f9fa;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.history-header {
+    background-color: #f1f3f5;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.history-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.doctor-name {
+    font-weight: 500;
+    color: var(--light-text-color);
+}
+
+.history-body {
+    padding: 20px;
+}
+
+.history-body p {
+    margin: 0 0 10px;
+}
+
+.medical-notes {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.medical-notes h4 {
+    margin: 0 0 5px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.medical-notes p {
+    margin: 0;
+    color: #495057;
+}
+
+.no-history {
+    text-align: center;
+    padding: 30px;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.status-Completed {
+    background-color: #e6fcf5;
+    color: #2b8a3e;
+}
+
+.status-Cancelled {
+    background-color: #fff5f5;
+    color: #c92a2a;
+}

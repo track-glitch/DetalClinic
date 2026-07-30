@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การนัดหมายทั้งหมด - คลินิกทันตกรรม</title>
+    <link rel="stylesheet" href="/static/css/home.css">
+    <link rel="stylesheet" href="/static/css/appointments.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="page-container">
+        <header class="main-header">
+            <div class="logo">
+                <a href="/home">คลินิกทันตกรรม</a>
+            </div>
+            <div class="user-menu">
+                <span>สวัสดี, {{.Username}}</span>
+                <a href="/logout" class="logout-button">ออกจากระบบ</a>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            <div class="card">
+                <h2>การนัดหมายทั้งหมดของคุณ</h2>
+
+                <div class="search-container">
+                    <form action="/appointments" method="GET" class="search-form">
+                        <input type="text" name="q" placeholder="ค้นหาจากชื่อแพทย์หรือบริการ..." value="{{.SearchQuery}}">
+                        <button type="submit">ค้นหา</button>
+                    </form>
+                </div>
+
+                {{if .SuccessMessage}}
+                <div class="alert alert-success">
+                    {{.SuccessMessage}}
+                </div>
+                {{end}}
+                {{if .ErrorMessage}}
+                <div class="alert alert-danger">
+                    {{.ErrorMessage}}
+                </div>
+                {{end}}
+                
+                {{if .Appointments}}
+                <div class="table-responsive">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>วันที่</th>
+                                <th>เวลา</th>
+                                <th>บริการ</th>
+                                <th>ทันตแพทย์</th>
+                                <th>สถานะ</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{range .Appointments}}
+                            <tr>
+                                <td>{{.AppointmentDate}}</td>
+                                <td>{{.AppointmentTime}}</td>
+                                <td>{{.ServiceName}}</td>
+                                <td>{{.DoctorName}}</td>
+                                <td><span class="status-badge status-{{.Status}}">{{.Status}}</span></td>
+                                <td>
+                                    {{if eq .Status "Scheduled"}}
+                                    <form action="/appointment/cancel" method="POST" onsubmit="return confirm('คุณแน่ใจหรือไม่ว่าต้องการยกเลิกนัดหมายนี้?');">
+                                        <input type="hidden" name="appointment_id" value="{{.AppointmentID}}">
+                                        <button type="submit" class="btn-cancel">ยกเลิก</button>
+                                    </form>
+                                    {{end}}
+                                </td>
+                            </tr>
+                            {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                {{else}}
+                <div class="no-appointment">
+                    <p>คุณยังไม่มีประวัติการนัดหมาย</p>
+                    <a href="/book" class="btn btn-primary">จองคิวแรกของคุณ</a>
+                </div>
+                {{end}}
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 คลินิกทันตกรรม. สงวนลิขสิทธิ์.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

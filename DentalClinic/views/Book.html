@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จองคิวทำฟัน - คลินิกทันตกรรม</title>
+    <link rel="stylesheet" href="/static/css/home.css">
+    <link rel="stylesheet" href="/static/css/book.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="page-container">
+        <header class="main-header">
+            <div class="logo">
+                <a href="/home">คลินิกทันตกรรม</a>
+            </div>
+            <div class="user-menu">
+                <span>สวัสดี, {{.Username}}</span>
+                <a href="/logout" class="logout-button">ออกจากระบบ</a>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            <div class="card">
+                <h2>จองคิวทำฟัน</h2>
+                <p>กรุณาเลือกบริการที่ต้องการและเลือกวันเวลาที่สะดวก</p>
+
+                <form action="/book/submit" method="POST" class="booking-form">
+                    <div class="form-group">
+                        <label for="service">เลือกบริการ</label>
+                        <select id="service" name="service_id" required>
+                            <option value="" disabled selected>-- กรุณาเลือกบริการ --</option>
+                            {{range .Services}}
+                            <option value="{{.ServiceID}}">{{.ServiceName}} - {{.Price}} บาท</option>
+                            {{end}}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctor">เลือกทันตแพทย์</label>
+                        <select id="doctor" name="doctor_id" required>
+                            <option value="" disabled selected>-- กรุณาเลือกทันตแพทย์ --</option>
+                            {{range .Doctors}}
+                            <option value="{{.DoctorID}}">{{.Name}} ({{.Specialization}})</option>
+                            {{end}}
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">วันที่</label>
+                            <input type="date" id="date" name="appointment_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">เวลา</label>
+                            <input type="time" id="time" name="appointment_time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">ยืนยันการจอง</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 คลินิกทันตกรรม. สงวนลิขสิทธิ์.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

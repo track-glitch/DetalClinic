@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติการรักษา - คลินิกทันตกรรม</title>
+    <link rel="stylesheet" href="/static/css/home.css">
+    <link rel="stylesheet" href="/static/css/history.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="page-container">
+        <header class="main-header">
+            <div class="logo">
+                <a href="/home">คลินิกทันตกรรม</a>
+            </div>
+            <div class="user-menu">
+                <span>สวัสดี, {{.Username}}</span>
+                <a href="/logout" class="logout-button">ออกจากระบบ</a>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            <div class="card">
+                <h2>ประวัติการรักษาและการนัดหมาย</h2>
+                
+                {{if .History}}
+                    <div class="history-list">
+                        {{range .History}}
+                        <div class="history-item">
+                            <div class="history-header">
+                                <h3>วันที่: {{.AppointmentDate}}</h3>
+                                <span class="doctor-name">ทันตแพทย์: {{.DoctorName}}</span>
+                            </div>
+                            <div class="history-body">
+                                <p><strong>บริการ:</strong> {{.ServiceName}}</p>
+                                <p><strong>สถานะ:</strong> <span class="status-badge status-{{.Status}}">{{.Status}}</span></p>
+                                <div class="medical-notes">
+                                    <h4>บันทึกการรักษา:</h4>
+                                    <p>{{.Notes}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {{end}}
+                    </div>
+                {{else}}
+                <div class="no-history">
+                    <p>คุณยังไม่มีประวัติการรักษา</p>
+                    <a href="/book" class="btn btn-primary">เริ่มการนัดหมายแรก</a>
+                </div>
+                {{end}}
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 คลินิกทันตกรรม. สงวนลิขสิทธิ์.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
